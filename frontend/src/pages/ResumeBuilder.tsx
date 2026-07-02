@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { 
   User, 
   GraduationCap, 
@@ -46,6 +46,12 @@ export const ResumeBuilder: React.FC<ResumeBuilderProps> = ({
 }) => {
   const [techSkillsText, setTechSkillsText] = useState(resumeData.skills.technical.join(', '));
   const [softSkillsText, setSoftSkillsText] = useState(resumeData.skills.soft.join(', '));
+
+  useEffect(() => {
+    setTechSkillsText(resumeData.skills.technical.join(', '));
+    setSoftSkillsText(resumeData.skills.soft.join(', '));
+  }, [resumeData.skills]);
+
   const [activeMobileTab, setActiveMobileTab] = useState<'edit' | 'preview'>('edit');
   const [showResetModal, setShowResetModal] = useState(false);
 

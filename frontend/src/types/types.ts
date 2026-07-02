@@ -28,6 +28,7 @@ export interface PersonalInfo {
   location: string;
   linkedin: string;
   github: string;
+  summary?: string;
 }
 
 export interface ResumeData {
@@ -42,6 +43,7 @@ export interface ResumeData {
   certifications: string[];
   achievements: string[];
   languages: string[];
+  interests?: string[];
 }
 
 export type ThemeType = 'modern' | 'corporate' | 'professional';

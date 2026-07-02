@@ -1,9 +1,9 @@
 import React from 'react';
-import { Compass, FileText, BarChart3, LayoutDashboard, GitFork, Briefcase, Trophy } from 'lucide-react';
+import { Compass, FileText, BarChart3, LayoutDashboard, GitFork, Briefcase, Trophy, LayoutTemplate } from 'lucide-react';
 
 interface NavbarProps {
-  activeTab: 'builder' | 'ats' | 'dashboard' | 'gap' | 'roadmap' | 'company' | 'interview';
-  onTabChange: (tab: 'builder' | 'ats' | 'dashboard' | 'gap' | 'roadmap' | 'company' | 'interview') => void;
+  activeTab: 'templates' | 'builder' | 'ats' | 'dashboard' | 'gap' | 'roadmap' | 'company' | 'interview';
+  onTabChange: (tab: 'templates' | 'builder' | 'ats' | 'dashboard' | 'gap' | 'roadmap' | 'company' | 'interview') => void;
   atsScore: number;
   readinessScore: number;
   gapPercentage: number;
@@ -33,6 +33,29 @@ export const Navbar: React.FC<NavbarProps> = ({
       </div>
       
       <nav style={{ display: 'flex', gap: '0.25rem', alignItems: 'center', flexWrap: 'wrap' }}>
+        <button
+          type="button"
+          className={`mobile-tab-btn ${activeTab === 'templates' ? 'active' : ''}`}
+          style={{ 
+            display: 'flex', 
+            alignItems: 'center', 
+            gap: '0.4rem', 
+            background: activeTab === 'templates' ? 'var(--primary)' : 'transparent',
+            border: 'none',
+            color: activeTab === 'templates' ? 'white' : 'var(--text-secondary)',
+            padding: '0.5rem 0.6rem',
+            borderRadius: '8px',
+            cursor: 'pointer',
+            fontWeight: 600,
+            fontSize: '0.8rem',
+            transition: 'all 0.2s'
+          }}
+          onClick={() => onTabChange('templates')}
+        >
+          <LayoutTemplate size={14} />
+          <span className="nav-label">Templates</span>
+        </button>
+
         <button
           type="button"
           className={`mobile-tab-btn ${activeTab === 'builder' ? 'active' : ''}`}

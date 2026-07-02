@@ -2,6 +2,8 @@ import React, { useState, useEffect, lazy, Suspense } from 'react';
 import Navbar from './components/Navbar';
 import ResumeBuilder from './pages/ResumeBuilder';
 import Dashboard from './pages/Dashboard';
+import ResumeTemplates from './pages/ResumeTemplates';
+import type { ResumeTemplate } from './data/templates/index';
 
 const ATSAnalyzer = lazy(() => import('./pages/ATSAnalyzer'));
 const SkillGapAnalyzer = lazy(() => import('./pages/SkillGapAnalyzer'));
@@ -65,7 +67,7 @@ const App: React.FC = () => {
     return initialResult.bestMatchingRole !== 'N/A' ? initialResult.bestMatchingRole : 'Frontend Developer';
   });
 
-  const [activeTab, setActiveTab] = useState<'builder' | 'ats' | 'dashboard' | 'gap' | 'roadmap' | 'company' | 'interview'>('builder');
+  const [activeTab, setActiveTab] = useState<'templates' | 'builder' | 'ats' | 'dashboard' | 'gap' | 'roadmap' | 'company' | 'interview'>('builder');
   const [isAnalyzing, setIsAnalyzing] = useState(false);
 
   // Auto-save effects with error resilience
@@ -152,6 +154,12 @@ const App: React.FC = () => {
     setTheme(newTheme);
   };
 
+  const handleUseTemplate = (template: ResumeTemplate) => {
+    setResumeData(template.data);
+    setTheme(template.theme);
+    handleTabChange('builder');
+  };
+
   return (
     <div className="app-container">
       <Navbar 
@@ -187,6 +195,10 @@ const App: React.FC = () => {
           </div>
         </div>
       }>
+        {activeTab === 'templates' && (
+          <ResumeTemplates onUseTemplate={handleUseTemplate} />
+        )}
+
         {activeTab === 'builder' && (
           <ResumeBuilder 
             resumeData={resumeData}

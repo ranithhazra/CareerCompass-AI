@@ -24,7 +24,7 @@ interface ResumePreviewProps {
 }
 
 export const ResumePreview: React.FC<ResumePreviewProps> = ({ data, theme }) => {
-  const { personalInfo, education, experience, projects, skills, certifications, achievements, languages } = data;
+  const { personalInfo, education, experience, projects, skills, certifications, achievements, languages, interests } = data;
 
   const renderContactInfo = () => {
     return (
@@ -90,6 +90,16 @@ export const ResumePreview: React.FC<ResumePreviewProps> = ({ data, theme }) => 
             </>
           )}
         </header>
+        
+        {/* PROFILE SUMMARY */}
+        {personalInfo.summary && (
+          <section className="resume-section">
+            <h2 className="resume-section-title">Profile Summary</h2>
+            <p className="resume-item-desc" style={{ paddingLeft: theme === 'professional' ? '0.75rem' : '0' }}>
+              {personalInfo.summary}
+            </p>
+          </section>
+        )}
 
         {/* EXPERIENCE SECTION */}
         {experience.length > 0 && (
@@ -256,6 +266,16 @@ export const ResumePreview: React.FC<ResumePreviewProps> = ({ data, theme }) => 
                   {lang}{idx < languages.length - 1 ? (theme === 'corporate' ? ' •' : ',') : ''}
                 </span>
               ))}
+            </div>
+          </section>
+        )}
+
+        {/* INTERESTS */}
+        {interests && interests.length > 0 && (
+          <section className="resume-section" style={{ marginTop: '1.25rem' }}>
+            <h2 className="resume-section-title">Interests</h2>
+            <div style={{ display: 'flex', gap: '1rem', paddingLeft: theme === 'corporate' ? '0' : '0.75rem', fontSize: '9pt', color: 'var(--theme-text-light)' }}>
+              {interests.join(', ')}
             </div>
           </section>
         )}
